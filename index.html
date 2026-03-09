@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lumina — Theme Toggle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- ═══════════════════════════════════
+       MAIN PAGE
+  ═══════════════════════════════════ -->
+  <div id="page-main">
+    <main class="container">
+      <header class="header">
+        <div class="brand">✦ LUMINA</div>
+        <nav class="nav-links">
+          <a href="#" onclick="showSection('work');return false;">Work</a>
+          <a href="#" onclick="showSection('about');return false;">About</a>
+          <a href="#" onclick="showSection('lab');return false;">Lab</a>
+        </nav>
+      </header>
+
+      <div class="toggle-wrapper">
+        <div class="toggle-label"><span class="label-text" id="themeLabel">Light Mode</span></div>
+        <button class="toggle-track" id="themeToggle" aria-label="Toggle dark/light mode" aria-pressed="false">
+          <div class="toggle-thumb">
+            <div class="icon-sun">
+              <div class="sun-core"></div>
+              <div class="sun-rays">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="icon-moon">
+              <div class="moon-shape"></div>
+              <div class="moon-stars">
+                <span class="star s1">✦</span>
+                <span class="star s2">·</span>
+                <span class="star s3">✦</span>
+              </div>
+            </div>
+          </div>
+          <div class="toggle-bg-stars">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </button>
+      </div>
+
+      <section class="cards">
+        <div class="card card--hero">
+          <div class="card-tag">Featured</div>
+          <h2>Design in <em>motion</em></h2>
+          <p>Interfaces that breathe. Systems that think. Pixels with intention.</p>
+          <button class="btn-primary" onclick="showExplore()">Explore →</button>
+        </div>
+        <div class="card card--sm" onclick="showSection('typography')">
+          <div class="card-icon">◈</div>
+          <h3>Typography</h3>
+          <p>Characters with soul, words with weight.</p>
+        </div>
+        <div class="card card--sm" onclick="showSection('color')">
+          <div class="card-icon">◉</div>
+          <h3>Color</h3>
+          <p>Palettes born from mood, not convention.</p>
+        </div>
+        <div class="card card--wide">
+          <div class="card-stat"><span class="stat-num">2400+</span><span class="stat-label">Components crafted</span></div>
+          <div class="card-stat"><span class="stat-num">∞</span><span class="stat-label">Possibilities</span></div>
+          <div class="card-stat"><span class="stat-num">01</span><span class="stat-label">Design language</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       EXPLORE PAGE
+  ═══════════════════════════════════ -->
+  <div id="page-explore" class="page-hidden">
+    <main class="container">
+      <header class="header">
+        <div class="brand">✦ LUMINA</div>
+        <nav class="nav-links">
+          <a href="#" onclick="showMain();return false;">← Back</a>
+          <a href="#" onclick="showSection('work');return false;">Work</a>
+          <a href="#" onclick="showSection('about');return false;">About</a>
+        </nav>
+      </header>
+
+      <section class="explore-hero">
+        <div class="explore-tag">Explore Studio</div>
+        <h1 class="explore-title">Where ideas become <em>interfaces</em></h1>
+        <p class="explore-subtitle">Browse our curated collection of design systems, motion experiments, and living components.</p>
+      </section>
+
+      <div class="explore-grid">
+
+        <!-- Motion Card -->
+        <div class="explore-card ec-featured" onclick="showSection('motion')">
+          <div class="ec-label">Motion</div>
+          <h3>Kinetic Typography</h3>
+          <p>Letters that dance, words that pulse. Explore our motion-first type system.</p>
+          <div class="ec-meta">12 experiments · Updated 2d ago</div>
+          <div class="ec-visual">
+            <span class="kt-word">Design</span>
+            <span class="kt-word">in</span>
+            <span class="kt-word accent">Motion</span>
+          </div>
+        </div>
+
+        <!-- Color Engine Card -->
+        <div class="explore-card" onclick="showColorLab()">
+          <div class="ec-label">System</div>
+          <h3>Color Engine</h3>
+          <p>Adaptive palettes that shift with context, mood, and time of day.</p>
+          <div class="ec-meta">8 palettes · Live</div>
+          <div class="color-swatches">
+            <span class="swatch s-a"></span>
+            <span class="swatch s-b"></span>
+            <span class="swatch s-c"></span>
+            <span class="swatch s-d"></span>
+            <span class="swatch s-e"></span>
+          </div>
+        </div>
+
+        <!-- Toggle Lab Card -->
+        <div class="explore-card" onclick="showToggleLab()">
+          <div class="ec-label">Component</div>
+          <h3>Toggle Lab</h3>
+          <p>Every interaction tells a story. Toggle states, themes, and micro-animations.</p>
+          <div class="ec-meta">5 variants · Interactive</div>
+          <div class="mini-toggles">
+            <div class="mini-toggle mt-on"></div>
+            <div class="mini-toggle mt-off"></div>
+            <div class="mini-toggle mt-mid"></div>
+          </div>
+        </div>
+
+        <!-- Layout Card -->
+        <div class="explore-card ec-dark" onclick="showSection('layout')">
+          <div class="ec-label">Grid</div>
+          <h3>Layout Architecture</h3>
+          <p>Spatial systems designed for density, breathing room, and visual rhythm.</p>
+          <div class="ec-meta">6 layouts · Responsive</div>
+          <div class="grid-preview">
+            <div class="gp-block gp-big"></div>
+            <div class="gp-block gp-sm"></div>
+            <div class="gp-block gp-sm"></div>
+            <div class="gp-block gp-med"></div>
+            <div class="gp-block gp-med"></div>
+          </div>
+        </div>
+
+        <!-- Tokens Card -->
+        <div class="explore-card ec-wide" onclick="showTokenLab()">
+          <div class="ec-left">
+            <div class="ec-label">Workshop</div>
+            <h3>Open Source Design Tokens</h3>
+            <p>Semantic variables for color, space, type, and motion — ready to drop into any project.</p>
+            <button class="btn-primary" style="margin-top:16px" onclick="showTokenLab();event.stopPropagation()">View Tokens →</button>
+          </div>
+          <div class="ec-right token-preview">
+            <div class="token-line"><span class="tk-var">--color-accent</span><span class="tk-val">#f0a060</span></div>
+            <div class="token-line"><span class="tk-var">--space-md</span><span class="tk-val">16px</span></div>
+            <div class="token-line"><span class="tk-var">--radius-pill</span><span class="tk-val">50px</span></div>
+            <div class="token-line"><span class="tk-var">--ease-spring</span><span class="tk-val">cubic…</span></div>
+            <div class="token-line"><span class="tk-var">--font-display</span><span class="tk-val">Syne</span></div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       TOKEN LAB PAGE
+  ═══════════════════════════════════ -->
+  <div id="page-tokens" class="page-hidden">
+    <main class="container">
+      <header class="header">
+        <div class="brand">✦ LUMINA</div>
+        <nav class="nav-links">
+          <a href="#" onclick="showExplore();return false;">← Explore</a>
+          <a href="#" onclick="showMain();return false;">Home</a>
+        </nav>
+      </header>
+      <section class="lab-hero">
+        <div class="explore-tag">Design Tokens</div>
+        <h1 class="explore-title">Open Source <em>Token System</em></h1>
+        <p class="explore-subtitle">Click any token to copy it. All values update live with the theme.</p>
+      </section>
+      <div class="token-lab">
+        <div class="token-group">
+          <div class="token-group-title">Color</div>
+          <div class="token-grid" id="colorTokens"></div>
+        </div>
+        <div class="token-group">
+          <div class="token-group-title">Spacing</div>
+          <div class="token-grid" id="spaceTokens"></div>
+        </div>
+        <div class="token-group">
+          <div class="token-group-title">Typography</div>
+          <div class="token-grid" id="typeTokens"></div>
+        </div>
+        <div class="token-group">
+          <div class="token-group-title">Motion</div>
+          <div class="token-grid" id="motionTokens"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       COLOR LAB PAGE
+  ═══════════════════════════════════ -->
+  <div id="page-colorlab" class="page-hidden">
+    <main class="container">
+      <header class="header">
+        <div class="brand">✦ LUMINA</div>
+        <nav class="nav-links">
+          <a href="#" onclick="showExplore();return false;">← Explore</a>
+          <a href="#" onclick="showMain();return false;">Home</a>
+        </nav>
+      </header>
+      <section class="lab-hero">
+        <div class="explore-tag">Color Engine</div>
+        <h1 class="explore-title">Adaptive <em>Palettes</em></h1>
+        <p class="explore-subtitle">Click any swatch to preview it as an accent. Palettes shift with your theme.</p>
+      </section>
+      <div id="colorLabContent"></div>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       TOGGLE LAB PAGE
+  ═══════════════════════════════════ -->
+  <div id="page-togglelab" class="page-hidden">
+    <main class="container">
+      <header class="header">
+        <div class="brand">✦ LUMINA</div>
+        <nav class="nav-links">
+          <a href="#" onclick="showExplore();return false;">← Explore</a>
+          <a href="#" onclick="showMain();return false;">Home</a>
+        </nav>
+      </header>
+      <section class="lab-hero">
+        <div class="explore-tag">Toggle Lab</div>
+        <h1 class="explore-title">Interactive <em>Toggle Variants</em></h1>
+        <p class="explore-subtitle">Every toggle is fully interactive. Click them, flip them, feel the difference.</p>
+      </section>
+      <div id="toggleLabContent"></div>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       GENERIC SECTION PAGE
+  ═══════════════════════════════════ -->
+  <div id="page-section" class="page-hidden">
+    <main class="container">
+      <header class="header">
+        <div class="brand">✦ LUMINA</div>
+        <nav class="nav-links">
+          <a href="#" id="sectionBack" onclick="return false;">← Back</a>
+          <a href="#" onclick="showMain();return false;">Home</a>
+        </nav>
+      </header>
+      <div id="section-content" class="section-content"></div>
+    </main>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast">Copied!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
